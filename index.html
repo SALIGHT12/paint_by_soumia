@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canvas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="titlebar">
+        <div class="window-controls" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <h1>Canvas</h1>
+        <div class="title-actions" aria-hidden="true"></div>
+      </header>
+
+      <main class="paint-layout">
+        <nav class="top-panel" aria-label="Canvas tools">
+          <section class="toolbar-cluster" aria-label="File">
+            <label class="icon-button file-tool" title="Open image" aria-label="Open image">
+              <input id="imageLoader" type="file" accept="image/*" />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 19V5a2 2 0 0 1 2-2h6l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" />
+                <path d="m8 15 2.5-3 2 2.5 1.5-1.8L17 17H7Z" />
+              </svg>
+            </label>
+            <button class="icon-button" id="newBtn" type="button" title="New canvas" aria-label="New canvas">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h8l4 4v14H6Z" />
+                <path d="M14 3v5h5" />
+                <path d="M9 14h6M12 11v6" />
+              </svg>
+            </button>
+            <button class="icon-button" id="clearBtn" type="button" title="Clear canvas" aria-label="Clear canvas">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16" />
+                <path d="M10 11v6M14 11v6" />
+                <path d="m6 7 1 14h10l1-14" />
+                <path d="M9 7V4h6v3" />
+              </svg>
+            </button>
+            <button class="icon-button" id="undoBtn" type="button" title="Undo" aria-label="Undo">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 7 4 12l5 5" />
+                <path d="M4 12h9a6 6 0 0 1 6 6" />
+              </svg>
+            </button>
+            <button class="icon-button" id="redoBtn" type="button" title="Redo" aria-label="Redo">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 7 5 5-5 5" />
+                <path d="M20 12h-9a6 6 0 0 0-6 6" />
+              </svg>
+            </button>
+            <button class="icon-button" id="downloadBtn" type="button" title="Download PNG" aria-label="Download PNG">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0 5-5m-5 5-5-5" />
+                <path d="M5 21h14" />
+              </svg>
+            </button>
+          </section>
+
+          <section class="toolbar-cluster tool-strip" aria-label="Drawing tools">
+            <button class="icon-button active" data-tool="pencil" type="button" title="Pencil" aria-label="Pencil">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20 15.5 8.5l4 4L8 24H4Z" transform="translate(0 -3)" />
+                <path d="m14 7 3-3 4 4-3 3" />
+              </svg>
+            </button>
+            <button class="icon-button" data-tool="brush" type="button" title="Brush" aria-label="Brush">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13 4s5 2 5 6a5 5 0 0 1-10 0c0-4 5-6 5-6Z" />
+                <path d="M8 14c-3 1-4 3-4 6 3 0 6-1 7-4" />
+              </svg>
+            </button>
+            <button class="icon-button" data-tool="eraser" type="button" title="Eraser" aria-label="Eraser">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 16-3-3 8-8a3 3 0 0 1 4 0l3 3a3 3 0 0 1 0 4l-6 6H9Z" />
+                <path d="M4 21h16" />
+              </svg>
+            </button>
+            <button class="icon-button" data-tool="fill" type="button" title="Fill" aria-label="Fill">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 11 7-7 7 7-7 7Z" />
+                <path d="M19 15s3 3 3 5a3 3 0 0 1-6 0c0-2 3-5 3-5Z" />
+              </svg>
+            </button>
+            <button class="icon-button" data-tool="line" type="button" title="Line" aria-label="Line">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5" />
+              </svg>
+            </button>
+            <button class="icon-button" data-tool="rectangle" type="button" title="Rectangle" aria-label="Rectangle">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="6" width="14" height="12" />
+              </svg>
+            </button>
+            <button class="icon-button" data-tool="ellipse" type="button" title="Ellipse" aria-label="Ellipse">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <ellipse cx="12" cy="12" rx="7" ry="5" />
+              </svg>
+            </button>
+            <button class="icon-button" data-tool="text" type="button" title="Text" aria-label="Text">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 5h14M12 5v14M9 19h6" />
+              </svg>
+            </button>
+          </section>
+        </nav>
+
+        <section class="workspace" aria-label="Canvas workspace">
+          <div class="canvas-frame">
+            <canvas id="paintCanvas" width="1280" height="800" aria-label="Drawing canvas"></canvas>
+            <input id="textInput" type="text" maxlength="80" aria-label="Text input" />
+          </div>
+        </section>
+
+        <footer class="bottom-panel" aria-label="Brush and color options">
+          <section class="inspector-group size-control" aria-label="Stroke size">
+            <div class="control-row">
+              <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 12h16" />
+                <path d="M12 4v16" />
+              </svg>
+              <output id="sizeValue" for="sizeSlider">8</output>
+            </div>
+            <input id="sizeSlider" type="range" min="1" max="48" value="8" aria-label="Stroke size" />
+          </section>
+
+          <section class="inspector-group" aria-label="Style options">
+            <label class="toggle-row" title="Fill shapes">
+              <input id="fillShape" type="checkbox" />
+              <span>Fill</span>
+            </label>
+          </section>
+
+          <section class="inspector-group palette" aria-label="Colors">
+            <input id="colorPicker" type="color" value="#111827" title="Custom color" aria-label="Custom color" />
+            <div class="swatches" id="swatches"></div>
+          </section>
+        </footer>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
